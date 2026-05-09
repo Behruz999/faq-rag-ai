@@ -14,6 +14,4 @@ const chroma = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
-console.log("CHROMA URL:", CHROMA_BASE_URL);
-
 module.exports = chroma;

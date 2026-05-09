@@ -21,7 +21,6 @@ async function generate({
   temperature = 0.2,
   top_p = 0.9,
 }) {
-  console.log(model, 10101)
   const res = await ollama.post("/generate", {
     model,
     prompt,

@@ -10,7 +10,7 @@ const connectDB = async () => {
     mongoose.connection.on("error", () => {
       throw new ErrorHandler(
         400,
-        `Unable to connect to database: ${process.env.MONGO_HOST}`
+        `Unable to connect to database: ${process.env.MONGO_HOST}`,
       );
     });
 
@@ -19,14 +19,14 @@ const connectDB = async () => {
         debug(
           `${collectionName}.${method}`,
           util.inspect(query, false, 20),
-          doc
+          doc,
         );
       });
     }
 
     const db = connection.connection;
     console.log(
-      `✅ MongoDB connected to DB: ${db.name} at ${db.host}:${db.port}`
+      `💿 MongoDB connected to DB: ${db.name} at ${db.host}:${db.port}`,
     );
   } catch (error) {
     console.error("❌ MongoDB connection failed:", error.message);

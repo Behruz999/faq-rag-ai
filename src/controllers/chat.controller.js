@@ -1,11 +1,7 @@
 // controllers
 const { ErrorHandler } = require("../utils/error.js");
 const { ChatModel } = require("../models/chat.model.js");
-const {
-  openai,
-  getEmbedding,
-  textToEmbedding,
-} = require("../config/openAI.js");
+const { getEmbedding, textToEmbedding } = require("../config/openAI.js");
 const chroma = require("../config/chromaClient.js");
 const { generate } = require("../config/ollamaService.js");
 
@@ -31,15 +27,11 @@ module.exports = {
         // query_embeddings: [vector],
         n_results: 1,
       });
-      // console.log(JSON.stringify(result.data, null, 2), 103);
       // Return closest match's answer
       const answer = result.data.metadatas[0][0].answer;
       const distance = result.data.distances[0][0];
       const similarityPercent = (1 - distance) * 100;
-      // console.log(similarityPercent, 100);
       console.log(similarityPercent.toFixed(2), 104);
-      // console.log(vector, 101);
-      console.log(answer, 102);
 
       if (similarityPercent >= 80) {
         await ChatModel.findByIdAndUpdate(chatDoc._id, { aiAnswer: answer });
@@ -57,7 +49,6 @@ module.exports = {
         prompt: promptUz,
         model: "mistral:7b",
       });
-      console.log(modelAnswer, 105);
       await ChatModel.findByIdAndUpdate(chatDoc._id, { aiAnswer: modelAnswer });
       return res.status(200).json({ answer: modelAnswer });
     } catch (err) {
@@ -122,8 +113,8 @@ module.exports = {
         new ErrorHandler(
           statusCode,
           "Failed to update Chat " + err,
-          specialCode
-        )
+          specialCode,
+        ),
       );
     }
   },
@@ -144,8 +135,8 @@ module.exports = {
         new ErrorHandler(
           statusCode,
           "Failed to delete Chat " + err,
-          specialCode
-        )
+          specialCode,
+        ),
       );
     }
   },
